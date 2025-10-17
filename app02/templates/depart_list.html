@@ -1,0 +1,42 @@
+{% extends "layout.html" %} {% block content %}
+<div class="container">
+  <div class="my-3">
+    <a class="btn btn-success" href="/depart/add/">
+      <i class="bi bi-plus-circle"></i>
+      Create Department
+    </a>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <i class="bi bi-card-list"></i>
+      Department List
+    </div>
+    <div class="card-body">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Department Name</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for depart in depart_list %}
+          <tr>
+            <td>{{depart.id}}</td>
+            <td>{{depart.title}}</td>
+            <td>
+              <a class="btn btn-primary btn-sm" href="/depart/{{depart.id}}/edit">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a class="btn btn-danger btn-sm" href="/depart/delete?nid={{depart.id}}"><i class="bi bi-trash"></i></a>
+            </td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
